@@ -1,0 +1,9 @@
+metric_name,business_definition,formula,grain,owner,certified
+close_completion_pct,Share of journal entries for an entity-month posted within 5 calendar days of transaction date,entries posted within 5 days / total entries,entity-month,Finance Analytics,true
+days_to_close,Calendar days from month end until 99 percent of the entity-month journal value is posted,posting date at 99 pct cumulative value minus month end,entity-month,Finance Analytics,true
+auto_match_rate_pct,Share of bank transactions matched automatically to a cash journal line by exact reference amount and 5-day value window,auto-matched bank transactions / total bank transactions,entity-month,Finance Analytics,true
+unreconciled_count,Count of reconciliation breaks still open across bank and journal sides,bank breaks plus journal breaks,entity-month,Finance Analytics,true
+unreconciled_amount,Absolute dollar exposure of open reconciliation breaks,sum of absolute break amounts,entity-month,Finance Analytics,true
+break_aging_30_plus,Open breaks older than 30 days at period end,count of breaks with age over 30 days,entity-month,Finance Analytics,true
+late_posting_rate_pct,Share of journal lines posted more than 5 days after transaction date,late lines / total lines,entity-month,Finance Analytics,true
+account_balance,Net debit minus credit balance by account entity and month,sum debit minus sum credit,entity-account-month,Finance Analytics,true

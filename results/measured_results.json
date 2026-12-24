@@ -1,0 +1,31 @@
+{
+  "journal_lines": 2000000,
+  "journal_entries": 1000000,
+  "bank_transactions": 600000,
+  "auto_matched": 540000,
+  "amount_mismatches": 24000,
+  "timing_breaks": 12000,
+  "duplicates": 12000,
+  "bank_only": 12000,
+  "open_breaks_total": 120000,
+  "unreconciled_amount": 90181487.52,
+  "certified_metrics": 8,
+  "timings": {
+    "generate_seconds": 18.1,
+    "load_seconds": 3.6,
+    "dbt_build_seconds": 12.7,
+    "bad_batch_seconds": 0.7,
+    "unit_tests_seconds": 1.8
+  },
+  "auto_match_rate_pct": 90.0,
+  "bad_batch": {
+    "duplicate_journal_line_id": 1,
+    "null_debit_amount": 100,
+    "invalid_entity": 100,
+    "unknown_account_code": 100,
+    "invalid_currency": 100,
+    "unbalanced_entries": 101,
+    "violation_classes_caught": 6,
+    "violation_classes_injected": 6
+  }
+}

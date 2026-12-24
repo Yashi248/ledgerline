@@ -1,0 +1,34 @@
+# Metadata catalog: column-level lineage for certified mart columns.
+# Each entry traces a mart column to its source columns and transformation.
+# scripts/generate_lineage.py validates these against the dbt manifest.
+columns:
+  - mart: mart_close_status
+    column: close_completion_pct
+    definition: Share of journal lines posted within 5 days of transaction date.
+    sources: [stg_journal_lines.posting_lag_days]
+    transformation: 100 * avg(posting_lag_days <= 5) by entity-month
+  - mart: mart_close_status
+    column: late_posting_rate_pct
+    definition: Share of journal lines posted more than 5 days after transaction date.
+    sources: [stg_journal_lines.posting_lag_days]
+    transformation: 100 * avg(posting_lag_days > 5) by entity-month
+  - mart: mart_account_balances
+    column: account_balance
+    definition: Net debit minus credit balance by entity, account, month.
+    sources: [stg_journal_lines.signed_amount, chart_of_accounts.account_name]
+    transformation: sum(signed_amount) grouped by entity, account, month
+  - mart: mart_reconciliation_summary
+    column: auto_match_rate_pct
+    definition: Share of bank transactions auto-matched by reference, amount, and 5-day window.
+    sources: [int_reconciliation_matches.match_status]
+    transformation: 100 * auto_matched / bank_transactions by entity-month
+  - mart: mart_reconciliation_summary
+    column: unreconciled_amount
+    definition: Absolute dollar exposure of open reconciliation breaks.
+    sources: [int_reconciliation_breaks.break_amount]
+    transformation: sum(break_amount) by entity-month
+  - mart: mart_reconciliation_summary
+    column: break_aging_30_plus
+    definition: Open breaks older than 30 days at period end.
+    sources: [int_reconciliation_breaks.age_days]
+    transformation: count of breaks with age_days > 30 by entity-month

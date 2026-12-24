@@ -1,0 +1,22 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Raw extracts loaded from generated CSV files. Synthetic data, seed 42.
+    tables:
+      - name: journal_lines
+        description: ERP journal lines, two lines per balanced entry.
+        columns:
+          - name: journal_line_id
+            description: Unique journal line identifier.
+          - name: journal_entry_id
+            description: Journal entry the line belongs to. Referenced by bank lines as JE plus this id.
+          - name: account_code
+            description: Chart of accounts code.
+      - name: bank_transactions
+        description: Bank statement lines with signed amounts and references.
+        columns:
+          - name: bank_txn_id
+            description: Unique bank transaction identifier.
+          - name: reference
+            description: Payment reference. JE plus journal entry id when it settles a journal entry.

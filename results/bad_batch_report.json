@@ -1,0 +1,10 @@
+{
+  "duplicate_journal_line_id": 1,
+  "null_debit_amount": 100,
+  "invalid_entity": 100,
+  "unknown_account_code": 100,
+  "invalid_currency": 100,
+  "unbalanced_entries": 101,
+  "violation_classes_caught": 6,
+  "violation_classes_injected": 6
+}

@@ -1,0 +1,27 @@
+name: governed_metrics_finance_close
+version: "1.0.0"
+config-version: 2
+profile: governed_metrics_finance_close
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: ["target"]
+models:
+  governed_metrics_finance_close:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+seeds:
+  governed_metrics_finance_close:
+    +schema: reference
+    chart_of_accounts:
+      +column_types:
+        account_code: varchar
+        is_cash_account: boolean
+    metric_definitions:
+      +column_types:
+        certified: boolean

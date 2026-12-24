@@ -1,0 +1,17 @@
+account_code,account_name,account_type,normal_balance,is_cash_account
+1010,Cash and Cash Equivalents,Asset,Debit,true
+1100,Accounts Receivable,Asset,Debit,false
+1200,Prepaid Expenses,Asset,Debit,false
+1300,Inventory,Asset,Debit,false
+2000,Accounts Payable,Liability,Credit,false
+2010,Accrued Liabilities,Liability,Credit,false
+2020,Deferred Revenue,Liability,Credit,false
+4000,Product Revenue,Revenue,Credit,false
+4010,Service Revenue,Revenue,Credit,false
+4020,Other Revenue,Revenue,Credit,false
+5000,Cost of Goods Sold,Expense,Debit,false
+5010,Salaries and Benefits,Expense,Debit,false
+5020,Rent and Facilities,Expense,Debit,false
+5030,Software and Cloud,Expense,Debit,false
+5040,Marketing,Expense,Debit,false
+5050,Professional Services,Expense,Debit,false

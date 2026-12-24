@@ -1,0 +1,8 @@
+governed_metrics_finance_close:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      schema: analytics
+      threads: 4

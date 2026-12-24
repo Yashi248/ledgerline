@@ -1,0 +1,103 @@
+version: 2
+models:
+  - name: stg_journal_lines
+    description: Typed journal lines. Contract grain is one row per journal line.
+    columns:
+      - name: journal_line_id
+        description: Unique journal line identifier.
+        tests: [unique, not_null]
+      - name: journal_entry_id
+        description: Balanced journal entry the line belongs to.
+        tests: [not_null]
+      - name: entity_id
+        description: Legal entity posting the entry.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ENT01, ENT02, ENT03, ENT04, ENT05, ENT06, ENT07, ENT08]
+      - name: account_code
+        description: Chart of accounts code. Must exist in the chart of accounts.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('chart_of_accounts')
+                field: account_code
+      - name: currency
+        description: Posting currency. Contract allows USD only.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [USD]
+  - name: stg_bank_transactions
+    description: Typed bank statement lines. Contract grain is one row per bank transaction.
+    columns:
+      - name: bank_txn_id
+        description: Unique bank transaction identifier.
+        tests: [unique, not_null]
+      - name: amount
+        description: Signed bank amount. Positive is money in.
+        tests: [not_null]
+      - name: reference
+        description: Payment reference used by the reconciliation engine.
+        tests: [not_null]
+  - name: int_reconciliation_matches
+    description: Every bank transaction classified by the reconciliation rules.
+    columns:
+      - name: bank_txn_id
+        tests: [unique, not_null]
+      - name: match_status
+        description: auto_matched, amount_mismatch, timing_break, duplicate_reference, or bank_only.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [auto_matched, amount_mismatch, timing_break, duplicate_reference, bank_only]
+  - name: int_reconciliation_breaks
+    description: Open reconciliation breaks from bank and journal sides with aging.
+    columns:
+      - name: break_type
+        tests: [not_null]
+      - name: aging_bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["0-30", "31-90", "90+"]
+  - name: mart_close_status
+    description: Certified close status by entity-month. See metric_definitions seed.
+    columns:
+      - name: entity_id
+        tests: [not_null]
+      - name: close_completion_pct
+        description: Share of lines posted within 5 days. Certified metric.
+        tests: [not_null]
+  - name: mart_account_balances
+    description: Certified account balances by entity, account, and month.
+    columns:
+      - name: account_code
+        tests:
+          - relationships:
+              arguments:
+                to: ref('chart_of_accounts')
+                field: account_code
+  - name: mart_reconciliation_summary
+    description: Certified reconciliation summary by entity-month.
+    columns:
+      - name: auto_match_rate_pct
+        description: Share of bank transactions auto-matched. Certified metric.
+        tests: [not_null]
+seeds:
+  - name: chart_of_accounts
+    description: Reference chart of accounts with business names and types.
+    columns:
+      - name: account_code
+        tests: [unique, not_null]
+  - name: metric_definitions
+    description: Semantic layer. One governed definition per certified metric.
+    columns:
+      - name: metric_name
+        tests: [unique, not_null]
+      - name: business_definition
+        tests: [not_null]
+      - name: owner
+        tests: [not_null]
